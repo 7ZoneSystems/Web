@@ -1,0 +1,1362 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>7zone | Trading Intelligence Hub</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #00f3ff;
+            --secondary: #9d4edd;
+            --accent: #ff0080;
+            --dark: #0a0a1a;
+            --darker: #050510;
+            --light: #f0f8ff;
+            --glass: rgba(255, 255, 255, 0.05);
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --gradient-primary: linear-gradient(135deg, #00f3ff, #9d4edd, #ff0080);
+            --gradient-secondary: linear-gradient(135deg, #9d4edd, #ff0080, #00f3ff);
+        }
+
+        body {
+            background-color: var(--darker);
+            color: var(--light);
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+            scroll-behavior: smooth;
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4, .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 700;
+        }
+
+        /* Header with Logo */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            padding: 1.5rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1000;
+            background: rgba(5, 5, 16, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(0, 243, 255, 0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            text-decoration: none;
+        }
+
+        .logo-img {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: 900;
+            color: var(--darker);
+            overflow: hidden;
+        }
+
+        .logo-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 900;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 10px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(5, 5, 16, 0.8);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: var(--gradient-primary);
+            border-radius: 10px;
+        }
+
+        /* Preloader */
+        .preloader {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--darker);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s ease;
+        }
+
+        .preloader.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader {
+            width: 70px;
+            height: 70px;
+            border: 5px solid transparent;
+            border-top: 5px solid var(--primary);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            position: relative;
+        }
+
+        .loader::after {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            border: 5px solid transparent;
+            border-top: 5px solid var(--accent);
+            border-radius: 50%;
+            animation: spin 1.5s linear infinite reverse;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Hero Section with Parallax Effect */
+        .hero {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            overflow: hidden;
+            background: radial-gradient(circle at 20% 50%, rgba(0, 243, 255, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 20%, rgba(157, 78, 221, 0.05) 0%, transparent 50%),
+                        radial-gradient(circle at 40% 80%, rgba(255, 0, 128, 0.05) 0%, transparent 50%);
+            padding-top: 80px;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M0,0 L100,0 L100,100 Z" fill="rgba(0,243,255,0.02)"/></svg>');
+            background-size: cover;
+            opacity: 0.3;
+            z-index: -1;
+        }
+
+        .hero-content {
+            text-align: center;
+            z-index: 2;
+            max-width: 1200px;
+            padding: 0 2rem;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            font-weight: 900;
+            margin-bottom: 1.5rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-shadow: 0 5px 15px rgba(0, 243, 255, 0.3);
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.5s;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            color: rgba(240, 248, 255, 0.8);
+            margin-bottom: 3rem;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeUp 1s ease forwards 0.8s;
+        }
+
+        .scroll-indicator {
+            position: absolute;
+            bottom: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            color: var(--primary);
+            opacity: 0;
+            animation: fadeIn 1s ease forwards 1.2s;
+        }
+
+        .scroll-indicator i {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            animation: bounce 2s infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+
+        @keyframes fadeUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            to { opacity: 1; }
+        }
+
+        /* Floating Elements */
+        .floating-elements {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-element {
+            position: absolute;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            opacity: 0.1;
+            filter: blur(40px);
+        }
+
+        .floating-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 10%;
+            animation: float 25s infinite linear;
+        }
+
+        .floating-element:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 60%;
+            right: 15%;
+            animation: float 20s infinite linear reverse;
+            background: var(--gradient-secondary);
+        }
+
+        .floating-element:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 20%;
+            animation: float 15s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, 50px) rotate(90deg); }
+            50% { transform: translate(0, 100px) rotate(180deg); }
+            75% { transform: translate(-50px, 50px) rotate(270deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+        /* Content Sections with Scroll Animations */
+        .content-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            position: relative;
+            padding: 6rem 2rem;
+            overflow: hidden;
+        }
+
+        .section-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .section-content {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            padding: 4rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .section-content:hover {
+            transform: translateY(-10px) scale(1.01);
+        }
+
+        .section-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .section-number {
+            position: absolute;
+            top: -20px;
+            right: 30px;
+            font-size: 10rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            opacity: 0.1;
+            font-family: 'Orbitron', sans-serif;
+            z-index: 0;
+        }
+
+        .section-content h2 {
+            font-size: 3rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+            position: relative;
+            z-index: 1;
+        }
+
+        .section-content p {
+            font-size: 1.4rem;
+            line-height: 1.8;
+            color: rgba(240, 248, 255, 0.9);
+            margin-bottom: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .highlight {
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-weight: 600;
+        }
+
+        /* Alternating Layout */
+        .section-left .section-content {
+            margin-right: auto;
+            max-width: 800px;
+        }
+
+        .section-right .section-content {
+            margin-left: auto;
+            max-width: 800px;
+        }
+
+        /* Links Section */
+        .links-section {
+            min-height: 80vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .links-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .link-card {
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            padding: 3rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            transform-style: preserve-3d;
+        }
+
+        .link-card:hover {
+            transform: translateY(-15px) scale(1.03);
+            border-color: var(--primary);
+            box-shadow: 0 30px 60px rgba(0, 243, 255, 0.2);
+        }
+
+        .link-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .link-card:hover::before {
+            opacity: 0.1;
+        }
+
+        .link-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 2rem;
+            font-size: 2.5rem;
+            color: var(--darker);
+        }
+
+        .coming-soon {
+            background: var(--gradient-secondary);
+        }
+
+        .link-card h3 {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            color: var(--primary);
+        }
+
+        .link-card p {
+            color: rgba(240, 248, 255, 0.8);
+            margin-bottom: 2rem;
+            line-height: 1.7;
+        }
+
+        .link-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem 2rem;
+            background: var(--gradient-primary);
+            color: var(--darker);
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: 600;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            z-index: 1;
+        }
+
+        .link-btn.coming-soon-btn {
+            background: var(--gradient-secondary);
+            opacity: 0.8;
+            cursor: not-allowed;
+        }
+
+        .link-btn:hover:not(.coming-soon-btn) {
+            transform: scale(1.05);
+            box-shadow: 0 10px 30px rgba(0, 243, 255, 0.4);
+        }
+
+        .link-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-secondary);
+            transition: left 0.4s ease;
+            z-index: -1;
+        }
+
+        .link-btn:hover:not(.coming-soon-btn)::before {
+            left: 0;
+        }
+
+        /* Designer Clock Section */
+        .clock-section {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            padding: 6rem 2rem;
+        }
+
+        .clock-container {
+            max-width: 1200px;
+            width: 100%;
+            background: var(--glass);
+            backdrop-filter: blur(20px);
+            border-radius: 40px;
+            padding: 5rem;
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.4),
+                        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clock-container::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--gradient-primary);
+            opacity: 0.05;
+            z-index: 0;
+        }
+
+        .clock-title {
+            text-align: center;
+            font-size: 3.5rem;
+            margin-bottom: 4rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            position: relative;
+            z-index: 1;
+        }
+
+        .clock-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-bottom: 4rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .clock-unit {
+            background: rgba(5, 5, 16, 0.6);
+            border-radius: 25px;
+            padding: 2.5rem 1rem;
+            text-align: center;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .clock-unit:hover {
+            transform: translateY(-10px);
+            border-color: var(--primary);
+            box-shadow: 0 20px 40px rgba(0, 243, 255, 0.2);
+        }
+
+        .clock-unit::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: var(--gradient-primary);
+        }
+
+        .clock-value {
+            font-size: 4.5rem;
+            font-weight: 900;
+            font-family: 'Orbitron', sans-serif;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 0.5rem;
+            text-shadow: 0 5px 15px rgba(0, 243, 255, 0.3);
+        }
+
+        .clock-label {
+            font-size: 1.2rem;
+            color: rgba(240, 248, 255, 0.7);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .progress-container {
+            position: relative;
+            z-index: 1;
+            margin-top: 3rem;
+        }
+
+        .progress-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 2rem;
+            color: var(--primary);
+        }
+
+        .progress-bar {
+            height: 25px;
+            background: rgba(5, 5, 16, 0.6);
+            border-radius: 15px;
+            overflow: hidden;
+            border: 1px solid rgba(0, 243, 255, 0.2);
+            box-shadow: inset 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--gradient-primary);
+            border-radius: 15px;
+            width: 0%;
+            transition: width 0.1s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .progress-fill::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+            animation: shimmer 2s infinite;
+        }
+
+        @keyframes shimmer {
+            0% { transform: translateX(-100%); }
+            100% { transform: translateX(100%); }
+        }
+
+        .progress-text {
+            text-align: center;
+            margin-top: 1.5rem;
+            font-size: 1.5rem;
+            color: rgba(240, 248, 255, 0.9);
+        }
+
+        .launch-message {
+            text-align: center;
+            font-size: 4rem;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 900;
+            margin: 3rem 0;
+            padding: 2rem;
+            border: 2px solid var(--primary);
+            border-radius: 20px;
+            box-shadow: 0 0 30px rgba(0, 243, 255, 0.3);
+        }
+
+        .days-since-launch {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary);
+            margin-top: 2rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        /* Footer */
+        footer {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: rgba(5, 5, 16, 0.8);
+            border-top: 1px solid rgba(0, 243, 255, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 1px;
+            background: var(--gradient-primary);
+        }
+
+        .footer-content {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .footer-logo {
+            font-size: 2.5rem;
+            font-weight: 900;
+            background: var(--gradient-primary);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 1.5rem;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .social-link {
+            width: 50px;
+            height: 50px;
+            background: var(--gradient-primary);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--darker);
+            font-size: 1.5rem;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .social-link:hover {
+            transform: translateY(-5px) scale(1.1);
+            box-shadow: 0 10px 20px rgba(0, 243, 255, 0.3);
+        }
+
+        .social-link.coming-soon {
+            background: var(--gradient-secondary);
+            opacity: 0.7;
+            cursor: not-allowed;
+        }
+
+        .social-link.coming-soon:hover {
+            transform: none;
+            box-shadow: none;
+        }
+
+        .social-tooltip {
+            position: absolute;
+            bottom: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: rgba(5, 5, 16, 0.9);
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            white-space: nowrap;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+            pointer-events: none;
+        }
+
+        .social-link:hover .social-tooltip {
+            opacity: 1;
+        }
+
+        footer p {
+            color: rgba(240, 248, 255, 0.7);
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+
+        .copyright {
+            margin-top: 2rem;
+            font-size: 0.9rem;
+            color: rgba(240, 248, 255, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1024px) {
+            .hero h1 {
+                font-size: 4rem;
+            }
+            
+            .section-content {
+                padding: 3rem;
+            }
+            
+            .section-content h2 {
+                font-size: 2.5rem;
+            }
+            
+            .clock-container {
+                padding: 3rem;
+            }
+            
+            .clock-value {
+                font-size: 3.5rem;
+            }
+            
+            .launch-message {
+                font-size: 3rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .hero p {
+                font-size: 1.2rem;
+            }
+            
+            .section-content {
+                padding: 2rem;
+            }
+            
+            .section-content h2 {
+                font-size: 2rem;
+            }
+            
+            .section-content p {
+                font-size: 1.2rem;
+            }
+            
+            .links-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .clock-container {
+                padding: 2rem;
+            }
+            
+            .clock-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .clock-value {
+                font-size: 3rem;
+            }
+            
+            .header {
+                padding: 1rem;
+            }
+            
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .launch-message {
+                font-size: 2.5rem;
+                padding: 1.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .section-content {
+                padding: 1.5rem;
+            }
+            
+            .clock-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .clock-value {
+                font-size: 2.5rem;
+            }
+            
+            .social-links {
+                gap: 1rem;
+            }
+            
+            .launch-message {
+                font-size: 2rem;
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header with Logo -->
+    <header class="header">
+        <a href="#hero" class="logo-container">
+            <div class="logo-img">
+                <img src="7zone.png" alt="7zone Logo">
+            </div>
+            <div class="logo-text">7ZONE</div>
+        </a>
+    </header>
+
+    <!-- Preloader -->
+    <div class="preloader" id="preloader">
+        <div class="loader"></div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero" id="hero">
+        <div class="floating-elements">
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+            <div class="floating-element"></div>
+        </div>
+        <div class="hero-content">
+            <h1>Welcome to 7zone Hub</h1>
+            <p>The Future of Trading Intelligence is Here</p>
+        </div>
+        <div class="scroll-indicator">
+            <i class="fas fa-chevron-down"></i>
+            <span>Scroll to Explore</span>
+        </div>
+    </section>
+
+    <!-- Content Sections -->
+    <section class="content-section section-left" id="section1">
+        <div class="section-container">
+            <div class="section-content">
+                <div class="section-number">01</div>
+                <h2>Global Trading System</h2>
+                <p>7zone is a sophisticated system designed to <span class="highlight">help traders around the world</span> make informed decisions with confidence and precision, leveraging cutting-edge technology.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section section-right" id="section2">
+        <div class="section-container">
+            <div class="section-content">
+                <div class="section-number">02</div>
+                <h2>Strategic Evolution</h2>
+                <p>Developed through <span class="highlight">hundreds of strategic revisions over 4 years</span>, 7zone represents the pinnacle of trading system engineering and continuous improvement.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section section-left" id="section3">
+        <div class="section-container">
+            <div class="section-content">
+                <div class="section-number">03</div>
+                <h2>Advanced Problem Solving</h2>
+                <p>Created to solve fundamental trading challenges by providing traders with <span class="highlight">high-end statistical reasoning</span> and predictive analytics for stock market movements.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section section-right" id="section4">
+        <div class="section-container">
+            <div class="section-content">
+                <div class="section-number">04</div>
+                <h2>Market Infrastructure</h2>
+                <p>Today, companies and infrastructure are regulated through stocks, forming a <span class="highlight">crucial backbone of global markets</span>. Investors have become integral participants in this ecosystem.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="content-section section-left" id="section5">
+        <div class="section-container">
+            <div class="section-content">
+                <div class="section-number">05</div>
+                <h2>Our Mission</h2>
+                <p>To support economic development and strengthen global markets, we present <span class="highlight">7zone as your intelligent helper</span> in navigating the complex world of trading and investments.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Links Section -->
+    <section class="content-section links-section" id="section6">
+        <div class="section-container">
+            <h2 style="text-align: center; margin-bottom: 4rem; font-size: 3rem; background: var(--gradient-primary); -webkit-background-clip: text; background-clip: text; color: transparent;">Explore 7zone</h2>
+            <div class="links-container">
+                <div class="link-card">
+                    <div class="link-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Non-Technical Overview</h3>
+                    <p>Discover how 7zone can transform your trading approach without technical complexity. Perfect for traders of all experience levels seeking market advantage.</p>
+                    <a href="https://7zonesystems.github.io/" target="_blank" class="link-btn">Visit Overview</a>
+                </div>
+                <div class="link-card">
+                    <div class="link-icon">
+                        <i class="fas fa-code"></i>
+                    </div>
+                    <h3>Technical Insights</h3>
+                    <p>Dive deep into the architecture, algorithms, and statistical models powering the 7zone system. For developers, quants, and technical analysts.</p>
+                    <a href="https://7zonesystems.github.io/Technical/" target="_blank" class="link-btn">Technical Details</a>
+                </div>
+                <div class="link-card">
+                    <div class="link-icon coming-soon">
+                        <i class="fas fa-chart-bar"></i>
+                    </div>
+                    <h3>50-Day Stock Evaluation</h3>
+                    <p>Advanced predictive analytics for stock performance over 50-day periods. Comprehensive evaluation models and market trend predictions.</p>
+                    <a href="https://7zoneSystems.github.io/predictions" target="_blank" class="link-btn coming-soon-btn">Coming Soon</a>
+                </div>
+                <div class="link-card">
+                    <div class="link-icon coming-soon">
+                        <i class="fas fa-tags"></i>
+                    </div>
+                    <h3>Pricing & Details</h3>
+                    <p>View detailed pricing plans, subscription models, and feature breakdowns for the 7zone system. Find the plan that fits your trading needs.</p>
+                    <a href="https://7Zonesystems.github.io/pricing" target="_blank" class="link-btn coming-soon-btn">TBD</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Designer Clock Section -->
+    <section class="content-section clock-section" id="section7">
+        <div class="section-container">
+            <div class="clock-container" id="clockContainer">
+                <h2 class="clock-title">7zone Launch Tracker</h2>
+                
+                <!-- Pre-Launch Content -->
+                <div id="preLaunchContent">
+                    <div class="clock-grid">
+                        <div class="clock-unit">
+                            <div class="clock-value" id="daysUntil">00</div>
+                            <div class="clock-label">Days Until Launch</div>
+                        </div>
+                        <div class="clock-unit">
+                            <div class="clock-value" id="hours">00</div>
+                            <div class="clock-label">Hours</div>
+                        </div>
+                        <div class="clock-unit">
+                            <div class="clock-value" id="minutes">00</div>
+                            <div class="clock-label">Minutes</div>
+                        </div>
+                        <div class="clock-unit">
+                            <div class="clock-value" id="seconds">00</div>
+                            <div class="clock-label">Seconds</div>
+                        </div>
+                    </div>
+                    
+                    <div class="progress-container">
+                        <div class="progress-title">60-Day Launch Progress</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <div class="progress-text" id="progressText">0% Complete</div>
+                    </div>
+                </div>
+                
+                <!-- Post-Launch Content -->
+                <div id="postLaunchContent" style="display: none;">
+                    <div class="launch-message">Product Launched!</div>
+                    <div class="days-since-launch" id="daysSinceLaunch">Days since launch: 0</div>
+                    <div class="progress-container">
+                        <div class="progress-title">60-Day Launch Progress</div>
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="postLaunchProgressFill" style="width: 100%"></div>
+                        </div>
+                        <div class="progress-text">100% Complete</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="footer-content">
+            <div class="footer-logo">7ZONE</div>
+            
+            <div class="social-links">
+                <a href="#" class="social-link coming-soon">
+                    <i class="fab fa-instagram"></i>
+                    <span class="social-tooltip">Coming Soon</span>
+                </a>
+                <a href="#" class="social-link coming-soon">
+                    <i class="fab fa-youtube"></i>
+                    <span class="social-tooltip">Coming Soon</span>
+                </a>
+                <a href="https://github.com/7zoneSystems" target="_blank" class="social-link">
+                    <i class="fab fa-github"></i>
+                    <span class="social-tooltip">GitHub</span>
+                </a>
+            </div>
+            
+            <p>Empowering Traders Worldwide with Intelligent Analytics</p>
+            <p style="margin-top: 1rem; font-size: 1rem; color: rgba(240, 248, 255, 0.5);">The future of trading intelligence is here. Join the revolution.</p>
+            
+            <div class="copyright">
+                &copy; 2026 7zone. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Preloader
+        window.addEventListener('load', () => {
+            const preloader = document.getElementById('preloader');
+            setTimeout(() => {
+                preloader.classList.add('hidden');
+            }, 1500);
+        });
+
+        // Set launch date to March 25, 2026 at 00:00:00
+        const launchDate = new Date('2026-03-25T00:00:00');
+        const preLaunchDays = 60; // 60-day pre-launch period
+        
+        // Update designer clock
+        function updateClock() {
+            const now = new Date();
+            const timeDiff = launchDate.getTime() - now.getTime();
+            
+            // Check if we're before or after launch
+            if (timeDiff > 0) {
+                // Before launch - show countdown
+                document.getElementById('preLaunchContent').style.display = 'block';
+                document.getElementById('postLaunchContent').style.display = 'none';
+                
+                // Calculate time until launch
+                const daysUntil = Math.floor(timeDiff / (1000 * 60 * 60 * 24));
+                const hoursUntil = Math.floor((timeDiff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+                const minutesUntil = Math.floor((timeDiff % (1000 * 60 * 60)) / (1000 * 60));
+                const secondsUntil = Math.floor((timeDiff % (1000 * 60)) / 1000);
+                
+                // Update DOM elements
+                document.getElementById('daysUntil').textContent = daysUntil.toString().padStart(2, '0');
+                document.getElementById('hours').textContent = hoursUntil.toString().padStart(2, '0');
+                document.getElementById('minutes').textContent = minutesUntil.toString().padStart(2, '0');
+                document.getElementById('seconds').textContent = secondsUntil.toString().padStart(2, '0');
+                
+                // Calculate progress based on (60 - days until launch) / 60 * 100
+                // But only if we're within the 60-day pre-launch period
+                let progress = 0;
+                if (daysUntil <= preLaunchDays) {
+                    // We're in the 60-day pre-launch period
+                    progress = ((preLaunchDays - daysUntil) / preLaunchDays) * 100;
+                    
+                    // Adjust progress for hours, minutes, seconds for real-time updates
+                    const hoursProgress = hoursUntil / 24;
+                    const minutesProgress = minutesUntil / (24 * 60);
+                    const secondsProgress = secondsUntil / (24 * 60 * 60);
+                    const timeProgress = (hoursProgress + minutesProgress + secondsProgress) / preLaunchDays * 100;
+                    
+                    progress = Math.min(100, Math.max(0, progress - timeProgress));
+                }
+                
+                // Update progress bar with smooth animation
+                document.getElementById('progressFill').style.width = `${progress}%`;
+                document.getElementById('progressText').textContent = `${progress.toFixed(3)}% Complete`;
+            } else {
+                // After launch - show launch message
+                document.getElementById('preLaunchContent').style.display = 'none';
+                document.getElementById('postLaunchContent').style.display = 'block';
+                
+                // Calculate days since launch
+                const daysSince = Math.floor(Math.abs(timeDiff) / (1000 * 60 * 60 * 24));
+                document.getElementById('daysSinceLaunch').textContent = `Days since launch: ${daysSince}`;
+                
+                // Progress bar is at 100%
+                document.getElementById('postLaunchProgressFill').style.width = '100%';
+            }
+        }
+        
+        // Scroll Animations with Intersection Observer
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -50px 0px'
+        };
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0)';
+                    
+                    // Add specific animations based on section
+                    if (entry.target.classList.contains('section-content')) {
+                        entry.target.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                    }
+                    
+                    if (entry.target.classList.contains('link-card')) {
+                        entry.target.style.transitionDelay = '0.1s';
+                    }
+                }
+            });
+        }, observerOptions);
+        
+        // Observe all content sections and cards
+        document.querySelectorAll('.section-content, .link-card, .clock-unit').forEach(el => {
+            el.style.opacity = '0';
+            el.style.transform = 'translateY(30px)';
+            observer.observe(el);
+        });
+        
+        // Parallax effect for hero section
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const hero = document.getElementById('hero');
+            const heroContent = document.querySelector('.hero-content');
+            
+            if (hero && heroContent) {
+                hero.style.backgroundPositionY = `${scrolled * 0.5}px`;
+                heroContent.style.transform = `translateY(${scrolled * 0.3}px)`;
+                heroContent.style.opacity = `${1 - scrolled / 500}`;
+            }
+            
+            // Floating elements animation
+            const floatingElements = document.querySelectorAll('.floating-element');
+            floatingElements.forEach((el, index) => {
+                const speed = 0.5 + index * 0.2;
+                el.style.transform = `translate(${Math.sin(scrolled * 0.001 * speed) * 50}px, ${Math.cos(scrolled * 0.001 * speed) * 50}px)`;
+            });
+            
+            // Header background on scroll
+            const header = document.querySelector('.header');
+            if (scrolled > 50) {
+                header.style.background = 'rgba(5, 5, 16, 0.95)';
+                header.style.boxShadow = '0 5px 20px rgba(0, 0, 0, 0.3)';
+            } else {
+                header.style.background = 'rgba(5, 5, 16, 0.9)';
+                header.style.boxShadow = 'none';
+            }
+        });
+        
+        // Smooth scroll for navigation
+        document.querySelectorAll('.scroll-indicator, .logo-container').forEach(element => {
+            element.addEventListener('click', (e) => {
+                e.preventDefault();
+                if (element.classList.contains('logo-container')) {
+                    window.scrollTo({
+                        top: 0,
+                        behavior: 'smooth'
+                    });
+                } else {
+                    document.getElementById('section1').scrollIntoView({ 
+                        behavior: 'smooth' 
+                    });
+                }
+            });
+        });
+        
+        // Initialize clock
+        updateClock();
+        setInterval(updateClock, 100); // Update every 100ms for smoother progress bar
+        
+        // Add hover effect to section cards
+        document.querySelectorAll('.section-content').forEach(card => {
+            card.addEventListener('mousemove', (e) => {
+                const rect = card.getBoundingClientRect();
+                const x = e.clientX - rect.left;
+                const y = e.clientY - rect.top;
+                
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+                
+                const rotateY = (x - centerX) / 25;
+                const rotateX = (centerY - y) / 25;
+                
+                card.style.transform = `perspective(1000px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-10px)`;
+            });
+            
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'perspective(1000px) rotateX(0) rotateY(0) translateY(-10px)';
+            });
+        });
+        
+        // Add background pattern animation
+        const hero = document.getElementById('hero');
+        const pattern = document.createElement('div');
+        pattern.style.position = 'absolute';
+        pattern.style.top = '0';
+        pattern.style.left = '0';
+        pattern.style.width = '100%';
+        pattern.style.height = '100%';
+        pattern.style.backgroundImage = 'radial-gradient(circle at 25% 25%, rgba(0, 243, 255, 0.03) 2px, transparent 2px)';
+        pattern.style.backgroundSize = '50px 50px';
+        pattern.style.opacity = '0.5';
+        pattern.style.zIndex = '0';
+        pattern.style.animation = 'float 100s linear infinite';
+        hero.appendChild(pattern);
+        
+        // Prevent default for coming soon links
+        document.querySelectorAll('.coming-soon-btn, .social-link.coming-soon').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                // Create a notification
+                const notification = document.createElement('div');
+                notification.style.position = 'fixed';
+                notification.style.bottom = '20px';
+                notification.style.right = '20px';
+                notification.style.padding = '1rem 2rem';
+                notification.style.background = 'var(--gradient-secondary)';
+                notification.style.color = 'var(--darker)';
+                notification.style.borderRadius = '10px';
+                notification.style.fontFamily = "'Orbitron', sans-serif";
+                notification.style.fontWeight = 'bold';
+                notification.style.zIndex = '10000';
+                notification.style.boxShadow = '0 5px 15px rgba(0,0,0,0.3)';
+                notification.textContent = 'Coming Soon!';
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => {
+                    notification.style.opacity = '0';
+                    notification.style.transition = 'opacity 0.5s ease';
+                    setTimeout(() => {
+                        document.body.removeChild(notification);
+                    }, 500);
+                }, 2000);
+            });
+        });
+        
+        // Handle logo image error
+        const logoImg = document.querySelector('.logo-img img');
+        if (logoImg) {
+            logoImg.addEventListener('error', function() {
+                // If image fails to load, show the "7" text instead
+                const logoContainer = document.querySelector('.logo-img');
+                logoContainer.innerHTML = '7';
+                logoContainer.style.display = 'flex';
+                logoContainer.style.alignItems = 'center';
+                logoContainer.style.justifyContent = 'center';
+                logoContainer.style.fontSize = '1.5rem';
+                logoContainer.style.fontWeight = '900';
+                logoContainer.style.color = 'var(--darker)';
+            });
+        }
+    </script>
+</body>
+</html>
